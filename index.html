@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fce4ec;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; 
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+            font-weight: bold;
+            z-index: 10; /* Ensures Yes is always clickable */
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #c2185b;
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #333;
+            z-index: 10; /* Ensures No sits above other things */
+        }
+
+        #success-message {
+            display: none;
+            text-align: center;
+        }
+        
+        #success-message h1 {
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="question-screen">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTVlMmI0MTY5ZDBlYjY3ZGU3OTE2NzcyNTc5OTJiNDg1ODk1ODc4OCZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PWc/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Cat">
+        </div>
+        
+        <h1>Nirali, will you be my Valentine?</h1>
+        
+        <div class="btn-group">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="container" id="success-message">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2QzM2M4YjY5NTI0MzY5NzM3YzM5ZDY4OWU4NmQ2OWM3ZjI5MzM2MSZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PWc/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Celebration">
+        </div>
+        <h1>YAY! 💖</h1>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionScreen = document.getElementById('question-screen');
+        const successMessage = document.getElementById('success-message');
+
+        const moveButton = () => {
+            // FIXED: Using 'fixed' position lets it move across the whole screen
+            // regardless of the container it is in.
+            noBtn.style.position = 'fixed'; 
+            
+            const i = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
+            const j = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
+            
+            noBtn.style.left = i + 'px';
+            noBtn.style.top = j + 'px';
+        };
+
+        // Trigger on mouse hover (Desktop)
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Trigger on touch/tap (Mobile)
+        noBtn.addEventListener('touchstart', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            successMessage.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
